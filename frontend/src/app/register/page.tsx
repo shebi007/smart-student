@@ -1,10 +1,8 @@
 'use client';
-
 import Link from 'next/link';
 import { useState } from 'react';
 import api from '@/lib/api';
 import Logo from '@/components/Logo';
-
 export default function RegisterPage() {
   const [form, setForm] = useState({
     name: '',
