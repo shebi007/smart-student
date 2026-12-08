@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import api from '@/lib/api';
+import { useAuth } from '@/lib/auth';
 import Logo from '@/components/Logo';
 
 export default function LoginPage() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -16,10 +17,7 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      const { data } = await api.post('/auth/login', { email, password });
-      document.cookie = `token=${data.accessToken}; path=/; max-age=86400`;
-      document.cookie = `user=${JSON.stringify(data.user)}; path=/; max-age=86400`;
-      window.location.href = '/dashboard';
+      await login(email, password);
     } catch (err: unknown) {
       const message =
         (err as { response?: { data?: { message?: string } } })?.response

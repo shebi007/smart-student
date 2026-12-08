@@ -4,8 +4,14 @@ import { config } from 'dotenv';
 import { User } from '../entities/user.entity';
 import { Student } from '../entities/student.entity';
 import { Mark } from '../entities/mark.entity';
+import { MarkAudit } from '../entities/mark-audit.entity';
 import { Attendance } from '../entities/attendance.entity';
+import { AttendanceCorrection } from '../entities/attendance-correction.entity';
 import { GradingConfig } from '../entities/grading-config.entity';
+import { AuthLog } from '../entities/auth-log.entity';
+import { PasswordResetToken } from '../entities/password-reset-token.entity';
+import { Prediction } from '../entities/prediction.entity';
+import { MlTrainingRun } from '../entities/ml-training-run.entity';
 import { UserRole, MarkType, AttendanceStatus } from '../common/enums';
 
 config();
@@ -18,7 +24,19 @@ async function seed() {
     username: process.env.DB_USERNAME || 'root',
     password: process.env.DB_PASSWORD || 'test',
     database: process.env.DB_DATABASE || 'smart_student',
-    entities: [User, Student, Mark, Attendance, GradingConfig],
+    entities: [
+      User,
+      AuthLog,
+      PasswordResetToken,
+      Student,
+      Mark,
+      MarkAudit,
+      Attendance,
+      AttendanceCorrection,
+      GradingConfig,
+      Prediction,
+      MlTrainingRun,
+    ],
     synchronize: true,
   });
 

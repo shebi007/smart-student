@@ -5,5 +5,6 @@ dist/
 .env.local
 *.log
 ml-service/venv/
+ml-service/.pydeps/
 ml-service/models/
 .DS_Store

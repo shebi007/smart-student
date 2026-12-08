@@ -9,6 +9,14 @@ body {
   @apply bg-slate-50 text-slate-900;
 }
 
+/* Hide Next.js development "N" badge / error overlay chrome */
+nextjs-portal,
+[data-next-badge-root],
+[data-nextjs-toast],
+[data-nextjs-dev-overlay] {
+  display: none !important;
+}
+
 @layer components {
   .btn-primary {
     @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50;
