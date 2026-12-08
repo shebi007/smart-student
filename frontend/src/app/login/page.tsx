@@ -88,9 +88,9 @@ export default function LoginPage() {
               Forgot password?
             </Link>
           </p>
-          <p className="text-xs">
+          {/* <p className="text-xs">
             Demo: admin@smartstudent.edu / Admin@123
-          </p>
+          </p> */}
         </div>
       </div>
     </div>
